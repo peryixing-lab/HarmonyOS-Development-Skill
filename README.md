@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="./docs/banner.png" alt="HarmonyOS-Development-Skill" width="100%" />
+</p>
+
 # HarmonyOS Development Skill
 
 > 别再让你的 Coding Agent 把 TypeScript 语法往 ArkTS 里硬塞了——给它装上全套鸿蒙 NEXT 手册、28 篇离线文档、DevEco 工作流与崩溃分诊工具。
