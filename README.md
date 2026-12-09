@@ -2,7 +2,28 @@
   <img src="./docs/banner.png" alt="HarmonyOS-Development-Skill" width="100%" />
 </p>
 
-# HarmonyOS Development Skill
+<h1 align="center">HarmonyOS Development Skill</h1>
+
+<p align="center">
+  <strong>一站式 HarmonyOS NEXT 全链路开发 Agent 技能包 · 28 篇离线文档 · ArkTS 规范 · 崩溃分诊</strong>
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Agent%20Skill-npx%20skills%20add-7C3AED?style=flat-square" alt="Agent Skill" />
+  <img src="https://img.shields.io/badge/HarmonyOS-NEXT%20API%2022--26-111111?style=flat-square" alt="HarmonyOS NEXT API 22-26" />
+  <img src="https://img.shields.io/badge/Knowledge-28%20Offline%20Docs%20%C2%B7%20DFX-0EA5E9?style=flat-square" alt="28 Offline Docs and DFX" />
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg?style=flat-square" alt="MIT License" /></a>
+</p>
+
+<p align="center">
+  <a href="#安装到编程-agent"><strong>一行命令安装</strong></a> ·
+  <a href="#这套技能包能搞定什么">核心能力</a> ·
+  <a href="#验证安装--试试这些提问">验证与提问</a> ·
+  <a href="#项目结构">项目结构</a> ·
+  <a href="#开源协议与致谢">开源协议</a>
+</p>
+
+---
 
 > 别再让你的 Coding Agent 把 TypeScript 语法往 ArkTS 里硬塞了——给它装上全套鸿蒙 NEXT 手册、28 篇离线文档、DevEco 工作流与崩溃分诊工具。
 
@@ -24,28 +45,6 @@
 - **设计稿转 ArkUI**：覆盖 Pixso、Figma、MasterGo 工作流，完成来源预检、设计证据采集、布局还原与构建验证。
 - **构建、部署与自动化体验**：串联 `devecocli`（检查、构建、签名、部署、截图、日志、热重载）与 `hvigorw` / `ohpm` / `hdc` 兜底方案（见 [工具链说明](references/toolchains.md)），并支持 AppAnalyzer 应用体检与临时 DeepLink UI 验证。
 - **崩溃日志分诊与调试**：提供 Python 与 Node.js 解析脚本，覆盖 `AppFreeze`、`CppCrash`、`JSCrash` FaultLog 分诊，以及 ArkTS 运行异常与 HiLog 证据采集。
-
----
-
-## 目录结构
-
-```text
-harmonyos-development-skill/
-├── SKILL.md                           # 唯一的 Agent 技能入口
-├── references/
-│   ├── app-quality-verification/       # AppAnalyzer 应用体检
-│   ├── arkts-arkui-coding/             # ArkTS 和 ArkUI 编码
-│   ├── arkts-crash-debugging/          # ArkTS 运行异常调试
-│   ├── deeplink-ui-verification/       # DeepLink UI 验证
-│   ├── design-to-arkui/               # 设计稿转 ArkUI
-│   ├── deveco-cli-workflows/          # DevEco CLI 工作流
-│   ├── fault-log-analysis/            # 故障日志分诊和分析
-│   ├── harmonyos-development-handbook/ # 鸿蒙开发手册与示例
-│   └── openharmony-knowledge/         # 离线文档、索引和溯源
-└── scripts/knowledge.mjs             # 离线文档查询
-```
-
-完整专题与来源索引见 [来源与目录](references/sources.md)。
 
 ---
 
@@ -269,7 +268,29 @@ node scripts/knowledge.mjs read Navigation 1
 
 ---
 
-## 参考项目与许可
+## 项目结构
+
+```text
+harmonyos-development-skill/
+├── SKILL.md                           # 唯一的 Agent 技能入口
+├── references/
+│   ├── app-quality-verification/       # AppAnalyzer 应用体检
+│   ├── arkts-arkui-coding/             # ArkTS 和 ArkUI 编码
+│   ├── arkts-crash-debugging/          # ArkTS 运行异常调试
+│   ├── deeplink-ui-verification/       # DeepLink UI 验证
+│   ├── design-to-arkui/               # 设计稿转 ArkUI
+│   ├── deveco-cli-workflows/          # DevEco CLI 工作流
+│   ├── fault-log-analysis/            # 故障日志分诊和分析
+│   ├── harmonyos-development-handbook/ # 鸿蒙开发手册与示例
+│   └── openharmony-knowledge/         # 离线文档、索引和溯源
+└── scripts/knowledge.mjs             # 离线文档查询
+```
+
+完整专题与来源索引见 [来源与目录](references/sources.md)。
+
+---
+
+## 开源协议与致谢
 
 - 本仓库根级原创与汇编分发采用 [MIT 许可证](LICENSE)。
 - **HarmonyOS AI Skill** 提供鸿蒙开发手册、示例、主题索引和分发范本。[上游项目](https://github.com/DengShiyingA/harmonyos-ai-skill) · [MIT 许可证](references/harmonyos-development-handbook/LICENSE)
