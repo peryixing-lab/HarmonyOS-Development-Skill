@@ -9,6 +9,10 @@
 </p>
 
 <p align="center">
+  <strong>简体中文</strong> · <a href="./README.en.md">English</a>
+</p>
+
+<p align="center">
   <img src="https://img.shields.io/badge/Agent%20Skill-npx%20skills%20add-7C3AED?style=flat-square" alt="Agent Skill" />
   <img src="https://img.shields.io/badge/HarmonyOS-NEXT%20API%2022--26-111111?style=flat-square" alt="HarmonyOS NEXT API 22-26" />
   <img src="https://img.shields.io/badge/Knowledge-28%20Offline%20Docs%20%C2%B7%20DFX-0EA5E9?style=flat-square" alt="28 Offline Docs and DFX" />
