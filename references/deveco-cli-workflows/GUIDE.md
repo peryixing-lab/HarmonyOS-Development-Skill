@@ -8,7 +8,7 @@ description: >-
 
 `devecocli` wraps DevEco Studio's `hvigor`, `ohpm`, `hdc`, emulator toolchain, and bundled skills installer.
 
-This is DevEco Code's Router-aware skill, synchronized with `@deveco/deveco-cli@1.3.4`. DevEco Code invokes its bundled CLI through a proxy; the create, build, docs, run, and log behavior below includes local adaptations. Maintain this repository copy when upgrading the CLI; do not replace it with the npm package's unmodified skill.
+This guide incorporates the DevEco Code workflow for `@deveco/deveco-cli@1.3.9`. DevEco Code invokes its bundled CLI through a proxy. The create, build, docs, run, and log behavior below includes local adaptations. Check the installed tool's help before using version-specific options.
 
 Available commands: `build`, `check`, `run`, `update`, `device`, `emulator`, `ui`, `skills`, `log`, `create`, `init`, `serve`, `docs`, `signature`, `auth`.
 
@@ -46,8 +46,11 @@ Run DevEco Code Linter checks for TS/ArkTS code.
 - Options: `--config-path <file>`, `--fix`, `--incremental`, `--product <name>`, `--format <default|json>`, `--output-path <path>`, `--limit <number>`.
 - Set `DEVECO_CLI_CLT_PATH` to the Command Line Tools root when DevEco Studio is not installed; CLT is not discovered automatically from PATH or default installation directories.
 
-### `devecocli check arkts`
-Run this command once after a round of edits, right before the build. Catches most ArkTS errors faster than a full build. Do not run it per edit.
+### ArkTS checks
+
+In DevEco Code, use the built-in `arkts_check` tool after a round of edits. Auto-fix is on by default. For a read-only review, disable fixes if possible or use a read-only check. Run `devecocli build` to verify compilation after editing.
+
+In a standalone environment, use `devecocli check arkts` only if `devecocli check --help` lists it (as in the 1.3.4 workflow). Otherwise use the available lint and project build commands.
 - `[files...]`: Specific `.ets` files to check. Defaults to all `.ets` files in the project.
 - `--fix`: Auto-fix high-confidence errors (e.g., missing `export` keywords) before reporting.
 - `--project <path>`: Project root directory. Defaults to auto-detection from cwd via `build-profile.json5`.

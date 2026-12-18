@@ -43,7 +43,7 @@ format(format: string,  ...args: Object[]): string
 
 **错误码：**
 
-以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)。
+以下错误码的详细介绍请参见[通用错误码](https://github.com/openharmony/docs/blob/b84779874332bd7c2afee0ca3875494fa4793f1f/zh-cn/application-dev/reference/errorcode-universal.md)。
 
 | 错误码ID | 错误信息 |
 | -------- | -------- |
@@ -153,7 +153,7 @@ errnoToString(errno: number): string
 
 **错误码：**
 
-以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)。
+以下错误码的详细介绍请参见[通用错误码](https://github.com/openharmony/docs/blob/b84779874332bd7c2afee0ca3875494fa4793f1f/zh-cn/application-dev/reference/errorcode-universal.md)。
 
 | 错误码ID | 错误信息 |
 | -------- | -------- |
@@ -212,7 +212,7 @@ callbackWrapper(original: Function): (err: Object, value: Object)=&gt;void
 
 **错误码：**
 
-以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)。
+以下错误码的详细介绍请参见[通用错误码](https://github.com/openharmony/docs/blob/b84779874332bd7c2afee0ca3875494fa4793f1f/zh-cn/application-dev/reference/errorcode-universal.md)。
 
 | 错误码ID | 错误信息 |
 | -------- | -------- |
@@ -256,7 +256,7 @@ promisify(original: (err: Object, value: Object) =&gt; void): Function
 
 **错误码：**
 
-以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)。
+以下错误码的详细介绍请参见[通用错误码](https://github.com/openharmony/docs/blob/b84779874332bd7c2afee0ca3875494fa4793f1f/zh-cn/application-dev/reference/errorcode-universal.md)。
 
 | 错误码ID | 错误信息 |
 | -------- | -------- |
@@ -304,7 +304,7 @@ generateRandomUUID(entropyCache?: boolean): string
 
 **错误码：**
 
-以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)。
+以下错误码的详细介绍请参见[通用错误码](https://github.com/openharmony/docs/blob/b84779874332bd7c2afee0ca3875494fa4793f1f/zh-cn/application-dev/reference/errorcode-universal.md)。
 
 | 错误码ID | 错误信息 |
 | -------- | -------- |
@@ -342,7 +342,7 @@ generateRandomBinaryUUID(entropyCache?: boolean): Uint8Array
 
 **错误码：**
 
-以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)。
+以下错误码的详细介绍请参见[通用错误码](https://github.com/openharmony/docs/blob/b84779874332bd7c2afee0ca3875494fa4793f1f/zh-cn/application-dev/reference/errorcode-universal.md)。
 
 | 错误码ID | 错误信息 |
 | -------- | -------- |
@@ -380,7 +380,7 @@ parseUUID(uuid: string): Uint8Array
 
 **错误码：**
 
-以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[语言基础类库错误码](errorcode-utils.md)。
+以下错误码的详细介绍请参见[通用错误码](https://github.com/openharmony/docs/blob/b84779874332bd7c2afee0ca3875494fa4793f1f/zh-cn/application-dev/reference/errorcode-universal.md)和[语言基础类库错误码](https://github.com/openharmony/docs/blob/b84779874332bd7c2afee0ca3875494fa4793f1f/zh-cn/application-dev/reference/apis-arkts/errorcode-utils.md)。
 
 | 错误码ID | 错误信息 |
 | -------- | -------- |
@@ -513,7 +513,7 @@ getHash(object: object): number
 
 **错误码：**
 
-以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)。
+以下错误码的详细介绍请参见[通用错误码](https://github.com/openharmony/docs/blob/b84779874332bd7c2afee0ca3875494fa4793f1f/zh-cn/application-dev/reference/errorcode-universal.md)。
 
 | 错误码ID | 错误信息 |
 | -------- | -------- |
@@ -870,7 +870,7 @@ static addBefore(targetClass: Object, methodName: string, isStatic: boolean, bef
 
 **错误码：**
 
-以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)。
+以下错误码的详细介绍请参见[通用错误码](https://github.com/openharmony/docs/blob/b84779874332bd7c2afee0ca3875494fa4793f1f/zh-cn/application-dev/reference/errorcode-universal.md)。
 
 | 错误码ID | 错误信息 |
 | -------- | -------- |
@@ -962,7 +962,7 @@ static addAfter(targetClass: Object, methodName: string, isStatic: boolean, afte
 
 **错误码：**
 
-以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)。
+以下错误码的详细介绍请参见[通用错误码](https://github.com/openharmony/docs/blob/b84779874332bd7c2afee0ca3875494fa4793f1f/zh-cn/application-dev/reference/errorcode-universal.md)。
 
 | 错误码ID | 错误信息 |
 | -------- | -------- |
@@ -1045,7 +1045,7 @@ static replace(targetClass: Object, methodName: string, isStatic: boolean, inste
 
 **错误码：**
 
-以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)。
+以下错误码的详细介绍请参见[通用错误码](https://github.com/openharmony/docs/blob/b84779874332bd7c2afee0ca3875494fa4793f1f/zh-cn/application-dev/reference/errorcode-universal.md)。
 
 | 错误码ID | 错误信息 |
 | -------- | -------- |
@@ -1147,7 +1147,7 @@ static create(encoding?: string, options?: TextDecoderOptions): TextDecoder
 
 **错误码：**
 
-以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)。
+以下错误码的详细介绍请参见[通用错误码](https://github.com/openharmony/docs/blob/b84779874332bd7c2afee0ca3875494fa4793f1f/zh-cn/application-dev/reference/errorcode-universal.md)。
 
 | 错误码ID | 错误信息 |
 | -------- | -------- |
@@ -1195,7 +1195,7 @@ decodeToString(input: Uint8Array, options?: DecodeToStringOptions): string
 
 **错误码：**
 
-以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)。
+以下错误码的详细介绍请参见[通用错误码](https://github.com/openharmony/docs/blob/b84779874332bd7c2afee0ca3875494fa4793f1f/zh-cn/application-dev/reference/errorcode-universal.md)。
 
 | 错误码ID | 错误信息 |
 | -------- | -------- |
@@ -1267,7 +1267,7 @@ decodeWithStream(input: Uint8Array, options?: DecodeWithStreamOptions): string
 
 **错误码：**
 
-以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)。
+以下错误码的详细介绍请参见[通用错误码](https://github.com/openharmony/docs/blob/b84779874332bd7c2afee0ca3875494fa4793f1f/zh-cn/application-dev/reference/errorcode-universal.md)。
 
 | 错误码ID | 错误信息 |
 | -------- | -------- |
@@ -1444,7 +1444,7 @@ TextEncoder的构造函数。
 
 **错误码：**
 
-以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)。
+以下错误码的详细介绍请参见[通用错误码](https://github.com/openharmony/docs/blob/b84779874332bd7c2afee0ca3875494fa4793f1f/zh-cn/application-dev/reference/errorcode-universal.md)。
 
 | 错误码ID | 错误信息 |
 | -------- | -------- |
@@ -1480,7 +1480,7 @@ static create(encoding?: string): TextEncoder
 
 **错误码：**
 
-以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)。
+以下错误码的详细介绍请参见[通用错误码](https://github.com/openharmony/docs/blob/b84779874332bd7c2afee0ca3875494fa4793f1f/zh-cn/application-dev/reference/errorcode-universal.md)。
 
 | 错误码ID | 错误信息 |
 | -------- | -------- |
@@ -1516,7 +1516,7 @@ encodeInto(input?: string): Uint8Array
 
 **错误码：**
 
-以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)。
+以下错误码的详细介绍请参见[通用错误码](https://github.com/openharmony/docs/blob/b84779874332bd7c2afee0ca3875494fa4793f1f/zh-cn/application-dev/reference/errorcode-universal.md)。
 
 | 错误码ID | 错误信息 |
 | -------- | -------- |
@@ -1556,7 +1556,7 @@ encodeIntoUint8Array(input: string, dest: Uint8Array): EncodeIntoUint8ArrayInfo
 
 **错误码：**
 
-以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)。
+以下错误码的详细介绍请参见[通用错误码](https://github.com/openharmony/docs/blob/b84779874332bd7c2afee0ca3875494fa4793f1f/zh-cn/application-dev/reference/errorcode-universal.md)。
 
 | 错误码ID | 错误信息 |
 | -------- | -------- |
@@ -1695,7 +1695,7 @@ static parseRationalNumber(numerator: number,denominator: number): RationalNumbe
 
 **错误码：**
 
-以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)。
+以下错误码的详细介绍请参见[通用错误码](https://github.com/openharmony/docs/blob/b84779874332bd7c2afee0ca3875494fa4793f1f/zh-cn/application-dev/reference/errorcode-universal.md)。
 
 | 错误码ID | 错误信息 |
 | -------- | -------- |
@@ -1735,7 +1735,7 @@ static createRationalFromString(rationalString: string): RationalNumber
 
 **错误码：**
 
-以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)。
+以下错误码的详细介绍请参见[通用错误码](https://github.com/openharmony/docs/blob/b84779874332bd7c2afee0ca3875494fa4793f1f/zh-cn/application-dev/reference/errorcode-universal.md)。
 
 | 错误码ID | 错误信息 |
 | -------- | -------- |
@@ -1771,7 +1771,7 @@ compare(another: RationalNumber): number​
 
 **错误码：**
 
-以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)。
+以下错误码的详细介绍请参见[通用错误码](https://github.com/openharmony/docs/blob/b84779874332bd7c2afee0ca3875494fa4793f1f/zh-cn/application-dev/reference/errorcode-universal.md)。
 
 | 错误码ID | 错误信息 |
 | -------- | -------- |
@@ -1888,7 +1888,7 @@ static getCommonFactor(number1: number, number2: number): number
 
 **错误码：**
 
-以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)。
+以下错误码的详细介绍请参见[通用错误码](https://github.com/openharmony/docs/blob/b84779874332bd7c2afee0ca3875494fa4793f1f/zh-cn/application-dev/reference/errorcode-universal.md)。
 
 | 错误码ID | 错误信息 |
 | -------- | -------- |
@@ -2223,7 +2223,7 @@ constructor(capacity?: number)
 
 **错误码：**
 
-以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)。
+以下错误码的详细介绍请参见[通用错误码](https://github.com/openharmony/docs/blob/b84779874332bd7c2afee0ca3875494fa4793f1f/zh-cn/application-dev/reference/errorcode-universal.md)。
 
 | 错误码ID | 错误信息 |
 | -------- | -------- |
@@ -2254,7 +2254,7 @@ updateCapacity(newCapacity: number): void
 
 **错误码：**
 
-以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)。
+以下错误码的详细介绍请参见[通用错误码](https://github.com/openharmony/docs/blob/b84779874332bd7c2afee0ca3875494fa4793f1f/zh-cn/application-dev/reference/errorcode-universal.md)。
 
 | 错误码ID | 错误信息 |
 | -------- | -------- |
@@ -2540,7 +2540,7 @@ get(key: K): V | undefined
 
 **错误码：**
 
-以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)。
+以下错误码的详细介绍请参见[通用错误码](https://github.com/openharmony/docs/blob/b84779874332bd7c2afee0ca3875494fa4793f1f/zh-cn/application-dev/reference/errorcode-universal.md)。
 
 | 错误码ID | 错误信息 |
 | -------- | -------- |
@@ -2581,7 +2581,7 @@ put(key: K,value: V): V
 
 **错误码：**
 
-以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)。
+以下错误码的详细介绍请参见[通用错误码](https://github.com/openharmony/docs/blob/b84779874332bd7c2afee0ca3875494fa4793f1f/zh-cn/application-dev/reference/errorcode-universal.md)。
 
 | 错误码ID | 错误信息 |
 | -------- | -------- |
@@ -2692,7 +2692,7 @@ remove(key: K): V | undefined
 
 **错误码：**
 
-以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)。
+以下错误码的详细介绍请参见[通用错误码](https://github.com/openharmony/docs/blob/b84779874332bd7c2afee0ca3875494fa4793f1f/zh-cn/application-dev/reference/errorcode-universal.md)。
 
 | 错误码ID | 错误信息 |
 | -------- | -------- |
@@ -2733,7 +2733,7 @@ afterRemoval(isEvict: boolean, key: K, value: V, newValue: V): void
 
 **错误码：**
 
-以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)。
+以下错误码的详细介绍请参见[通用错误码](https://github.com/openharmony/docs/blob/b84779874332bd7c2afee0ca3875494fa4793f1f/zh-cn/application-dev/reference/errorcode-universal.md)。
 
 | 错误码ID | 错误信息 |
 | -------- | -------- |
@@ -2843,7 +2843,7 @@ contains(key: K): boolean
 
 **错误码：**
 
-以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)。
+以下错误码的详细介绍请参见[通用错误码](https://github.com/openharmony/docs/blob/b84779874332bd7c2afee0ca3875494fa4793f1f/zh-cn/application-dev/reference/errorcode-universal.md)。
 
 | 错误码ID | 错误信息 |
 | -------- | -------- |
@@ -2883,7 +2883,7 @@ createDefault(key: K): V
 
 **错误码：**
 
-以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)。
+以下错误码的详细介绍请参见[通用错误码](https://github.com/openharmony/docs/blob/b84779874332bd7c2afee0ca3875494fa4793f1f/zh-cn/application-dev/reference/errorcode-universal.md)。
 
 | 错误码ID | 错误信息 |
 | -------- | -------- |
@@ -3052,7 +3052,7 @@ constructor(lowerObj: ScopeType, upperObj: ScopeType)
 
 **错误码：**
 
-以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)。
+以下错误码的详细介绍请参见[通用错误码](https://github.com/openharmony/docs/blob/b84779874332bd7c2afee0ca3875494fa4793f1f/zh-cn/application-dev/reference/errorcode-universal.md)。
 
 | 错误码ID | 错误信息 |
 | -------- | -------- |
@@ -3158,7 +3158,7 @@ intersect(range: ScopeHelper): ScopeHelper
 
 **错误码：**
 
-以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)。
+以下错误码的详细介绍请参见[通用错误码](https://github.com/openharmony/docs/blob/b84779874332bd7c2afee0ca3875494fa4793f1f/zh-cn/application-dev/reference/errorcode-universal.md)。
 
 | 错误码ID | 错误信息 |
 | -------- | -------- |
@@ -3223,7 +3223,7 @@ intersect(lowerObj:ScopeType,upperObj:ScopeType):ScopeHelper
 
 **错误码：**
 
-以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)。
+以下错误码的详细介绍请参见[通用错误码](https://github.com/openharmony/docs/blob/b84779874332bd7c2afee0ca3875494fa4793f1f/zh-cn/application-dev/reference/errorcode-universal.md)。
 
 | 错误码ID | 错误信息 |
 | -------- | -------- |
@@ -3381,7 +3381,7 @@ expand(lowerObj: ScopeType,upperObj: ScopeType): ScopeHelper
 
 **错误码：**
 
-以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)。
+以下错误码的详细介绍请参见[通用错误码](https://github.com/openharmony/docs/blob/b84779874332bd7c2afee0ca3875494fa4793f1f/zh-cn/application-dev/reference/errorcode-universal.md)。
 
 | 错误码ID | 错误信息 |
 | -------- | -------- |
@@ -3444,7 +3444,7 @@ expand(range: ScopeHelper): ScopeHelper
 
 **错误码：**
 
-以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)。
+以下错误码的详细介绍请参见[通用错误码](https://github.com/openharmony/docs/blob/b84779874332bd7c2afee0ca3875494fa4793f1f/zh-cn/application-dev/reference/errorcode-universal.md)。
 
 | 错误码ID | 错误信息 |
 | -------- | -------- |
@@ -3508,7 +3508,7 @@ expand(value: ScopeType): ScopeHelper
 
 **错误码：**
 
-以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)。
+以下错误码的详细介绍请参见[通用错误码](https://github.com/openharmony/docs/blob/b84779874332bd7c2afee0ca3875494fa4793f1f/zh-cn/application-dev/reference/errorcode-universal.md)。
 
 | 错误码ID | 错误信息 |
 | -------- | -------- |
@@ -3570,7 +3570,7 @@ contains(value: ScopeType): boolean
 
 **错误码：**
 
-以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)。
+以下错误码的详细介绍请参见[通用错误码](https://github.com/openharmony/docs/blob/b84779874332bd7c2afee0ca3875494fa4793f1f/zh-cn/application-dev/reference/errorcode-universal.md)。
 
 | 错误码ID | 错误信息 |
 | -------- | -------- |
@@ -3632,7 +3632,7 @@ contains(range: ScopeHelper): boolean
 
 **错误码：**
 
-以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)。
+以下错误码的详细介绍请参见[通用错误码](https://github.com/openharmony/docs/blob/b84779874332bd7c2afee0ca3875494fa4793f1f/zh-cn/application-dev/reference/errorcode-universal.md)。
 
 | 错误码ID | 错误信息 |
 | -------- | -------- |
@@ -3696,7 +3696,7 @@ clamp(value: ScopeType): ScopeType
 
 **错误码：**
 
-以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)。
+以下错误码的详细介绍请参见[通用错误码](https://github.com/openharmony/docs/blob/b84779874332bd7c2afee0ca3875494fa4793f1f/zh-cn/application-dev/reference/errorcode-universal.md)。
 
 | 错误码ID | 错误信息 |
 | -------- | -------- |
@@ -3779,7 +3779,7 @@ encodeSync(src: Uint8Array, options?: Type): Uint8Array
 
 **错误码：**
 
-以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)。
+以下错误码的详细介绍请参见[通用错误码](https://github.com/openharmony/docs/blob/b84779874332bd7c2afee0ca3875494fa4793f1f/zh-cn/application-dev/reference/errorcode-universal.md)。
 
 | 错误码ID | 错误信息 |
 | -------- | -------- |
@@ -3821,7 +3821,7 @@ encodeToStringSync(src: Uint8Array, options?: Type): string
 
 **错误码：**
 
-以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)。
+以下错误码的详细介绍请参见[通用错误码](https://github.com/openharmony/docs/blob/b84779874332bd7c2afee0ca3875494fa4793f1f/zh-cn/application-dev/reference/errorcode-universal.md)。
 
 | 错误码ID | 错误信息 |
 | -------- | -------- |
@@ -3923,7 +3923,7 @@ decodeSync(src: Uint8Array | string, options?: Type): Uint8Array
 
 **错误码：**
 
-以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)。
+以下错误码的详细介绍请参见[通用错误码](https://github.com/openharmony/docs/blob/b84779874332bd7c2afee0ca3875494fa4793f1f/zh-cn/application-dev/reference/errorcode-universal.md)。
 
 | 错误码ID | 错误信息 |
 | -------- | -------- |
@@ -3967,7 +3967,7 @@ encode(src: Uint8Array, options?: Type): Promise&lt;Uint8Array&gt;
 
 **错误码：**
 
-以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)。
+以下错误码的详细介绍请参见[通用错误码](https://github.com/openharmony/docs/blob/b84779874332bd7c2afee0ca3875494fa4793f1f/zh-cn/application-dev/reference/errorcode-universal.md)。
 
 | 错误码ID | 错误信息 |
 | -------- | -------- |
@@ -4010,7 +4010,7 @@ encodeToString(src: Uint8Array, options?: Type): Promise&lt;string&gt;
 
 **错误码：**
 
-以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)。
+以下错误码的详细介绍请参见[通用错误码](https://github.com/openharmony/docs/blob/b84779874332bd7c2afee0ca3875494fa4793f1f/zh-cn/application-dev/reference/errorcode-universal.md)。
 
 | 错误码ID | 错误信息 |
 | -------- | -------- |
@@ -4058,7 +4058,7 @@ decode(src: Uint8Array | string, options?: Type): Promise&lt;Uint8Array&gt;
 
 **错误码：**
 
-以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)。
+以下错误码的详细介绍请参见[通用错误码](https://github.com/openharmony/docs/blob/b84779874332bd7c2afee0ca3875494fa4793f1f/zh-cn/application-dev/reference/errorcode-universal.md)。
 
 | 错误码ID | 错误信息 |
 | -------- | -------- |
@@ -4099,7 +4099,7 @@ StringDecoder的构造函数。
 
 **错误码：**
 
-以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)。
+以下错误码的详细介绍请参见[通用错误码](https://github.com/openharmony/docs/blob/b84779874332bd7c2afee0ca3875494fa4793f1f/zh-cn/application-dev/reference/errorcode-universal.md)。
 
 | 错误码ID | 错误信息 |
 | -------- | -------- |
@@ -4135,7 +4135,7 @@ write(chunk: string | Uint8Array): string
 
 **错误码：**
 
-以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)。
+以下错误码的详细介绍请参见[通用错误码](https://github.com/openharmony/docs/blob/b84779874332bd7c2afee0ca3875494fa4793f1f/zh-cn/application-dev/reference/errorcode-universal.md)。
 
 | 错误码ID | 错误信息 |
 | -------- | -------- |
@@ -4175,7 +4175,7 @@ end(chunk?: string | Uint8Array): string
 
 **错误码：**
 
-以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)。
+以下错误码的详细介绍请参见[通用错误码](https://github.com/openharmony/docs/blob/b84779874332bd7c2afee0ca3875494fa4793f1f/zh-cn/application-dev/reference/errorcode-universal.md)。
 
 | 错误码ID | 错误信息 |
 | -------- | -------- |

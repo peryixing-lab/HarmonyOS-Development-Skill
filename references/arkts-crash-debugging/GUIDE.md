@@ -9,6 +9,8 @@ description: Load for ArkTS/JavaScript jscrash, runtime crash, uncaught exceptio
 
 Use this skill to diagnose and fix ArkTS or JavaScript runtime crashes with minimal edits.
 
+If the app stays alive with a blank screen, go directly to the [white-screen analyzer](../fault-log-analysis/references/white-screen/analyzer.md) before collecting logs. If the app exits, follow the [fault triage workflow](../fault-log-analysis/GUIDE.md) to identify the crash type.
+
 Use `devecocli` for device discovery and log acquisition. Use this skill's private Node scripts under `scripts/` only to parse evidence or save a hilog snapshot.
 
 If `node` is unavailable, stop and explain that the private scripts cannot run.
@@ -18,7 +20,7 @@ If `node` is unavailable, stop and explain that the private scripts cannot run.
 Load this skill when the issue looks like one of these:
 
 - Runtime logs show `TypeError`, `ReferenceError`, `RangeError`, `SyntaxError`, `BusinessError`, or similar exceptions.
-- The app exits, flashes back, or white-screens during launch or after a tap.
+- The app exits during launch or after a tap, including a blank screen followed by a crash.
 - The user provides a `jscrash` log, stack trace, or a temporary log file with `@file`.
 - Build succeeds, but runtime behavior fails immediately.
 
@@ -116,7 +118,7 @@ The leading `key: value` block from `jscrash-report.mjs` and `parse-jscrash-log.
 
 `--include-text` appends a human-readable summary after the structured block.
 
-If `status: no_crash_signature`, explain that the evidence is weak and ask for a better log, clearer repro, or an additional runtime clue before broad code reading.
+If `status: no_crash_signature`, a blank screen in a live process calls for the source checks above. Otherwise, ask for a better log, clearer repro, or an additional runtime clue before broad code reading.
 
 ## JSCrash Fix Knowledge Base
 

@@ -1,0 +1,4 @@
+# Checksums in index.json cover the exact bytes, including upstream line endings.
+references/openharmony-knowledge/*.md -text
+references/openharmony-knowledge/js-apis-emitter.md whitespace=cr-at-eol
+references/openharmony-knowledge/js-apis-notificationManager.md whitespace=cr-at-eol

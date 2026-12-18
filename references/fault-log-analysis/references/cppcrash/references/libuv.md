@@ -61,7 +61,7 @@ NapiTaskRunner::~NapiTaskRunner() {
 }
 ```
 
-**分析方法**：此类崩溃离问题现场较远，按 GUIDE.md 步骤八开启 ASan / HWASan 复现，拿到分配栈与释放栈定位第一现场。
+**分析方法**：此类崩溃离问题现场较远，按 [CppCrash 分析指南](../analyzer.md) 的修复建议开启 ASan / HWASan 复现，拿到分配栈与释放栈定位第一现场。
 
 **修复方向**：handle 与持有它的对象分离（指针成员）；释放动作放入 `close_cb`；`uv_close` 在 loop 线程调用。
 

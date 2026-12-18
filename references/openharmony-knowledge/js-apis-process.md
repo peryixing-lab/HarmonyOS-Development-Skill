@@ -427,7 +427,7 @@ isAppUid(v: number): boolean
 
 **错误码：**
 
-以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)。
+以下错误码的详细介绍请参见[通用错误码](https://github.com/openharmony/docs/blob/b84779874332bd7c2afee0ca3875494fa4793f1f/zh-cn/application-dev/reference/errorcode-universal.md)。
 
 | 错误码ID | 错误信息 |
 | -------- | -------- |
@@ -468,7 +468,7 @@ getUidForName(v: string): number
 
 **错误码：**
 
-以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)。
+以下错误码的详细介绍请参见[通用错误码](https://github.com/openharmony/docs/blob/b84779874332bd7c2afee0ca3875494fa4793f1f/zh-cn/application-dev/reference/errorcode-universal.md)。
 
 | 错误码ID | 错误信息 |
 | -------- | -------- |
@@ -506,7 +506,7 @@ getThreadPriority(v: number): number
 
 **错误码：**
 
-以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)。
+以下错误码的详细介绍请参见[通用错误码](https://github.com/openharmony/docs/blob/b84779874332bd7c2afee0ca3875494fa4793f1f/zh-cn/application-dev/reference/errorcode-universal.md)。
 
 | 错误码ID | 错误信息 |
 | -------- | -------- |
@@ -545,7 +545,7 @@ getSystemConfig(name: number): number
 
 **错误码：**
 
-以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)。
+以下错误码的详细介绍请参见[通用错误码](https://github.com/openharmony/docs/blob/b84779874332bd7c2afee0ca3875494fa4793f1f/zh-cn/application-dev/reference/errorcode-universal.md)。
 
 | 错误码ID | 错误信息 |
 | -------- | -------- |
@@ -584,7 +584,7 @@ getEnvironmentVar(name: string): string
 
 **错误码：**
 
-以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)。
+以下错误码的详细介绍请参见[通用错误码](https://github.com/openharmony/docs/blob/b84779874332bd7c2afee0ca3875494fa4793f1f/zh-cn/application-dev/reference/errorcode-universal.md)。
 
 | 错误码ID | 错误信息 |
 | -------- | -------- |
@@ -618,7 +618,7 @@ exit(code: number): void
 
 **错误码：**
 
-以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)。
+以下错误码的详细介绍请参见[通用错误码](https://github.com/openharmony/docs/blob/b84779874332bd7c2afee0ca3875494fa4793f1f/zh-cn/application-dev/reference/errorcode-universal.md)。
 
 | 错误码ID | 错误信息 |
 | -------- | -------- |
@@ -657,7 +657,7 @@ kill(signal: number, pid: number): boolean
 
 **错误码：**
 
-以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)。
+以下错误码的详细介绍请参见[通用错误码](https://github.com/openharmony/docs/blob/b84779874332bd7c2afee0ca3875494fa4793f1f/zh-cn/application-dev/reference/errorcode-universal.md)。
 
 | 错误码ID | 错误信息 |
 | -------- | -------- |

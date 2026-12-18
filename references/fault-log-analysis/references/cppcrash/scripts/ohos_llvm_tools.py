@@ -31,7 +31,7 @@ llvm-addr2line 和 llvm-objdump，并执行符号解析或反汇编。
     3. {DEVECO_SDK_HOME}/default/openharmony/native/llvm/bin
     4. {DEVECO_CLI_CLT_PATH}/sdk/default/openharmony/native/llvm/bin
     5. {OHOS_SDK}/{platform}/native/llvm/bin  或  {OHOS_SDK}/native/llvm/bin
-    6. 从以上各环境变量的根目录开始递归模糊搜索（优先 llvm/bin）
+    6. 从以上各环境变量的根目录开始有界递归模糊搜索（优先 llvm/bin，受深度/目录数/命中数/耗时上限约束）
     7. 回退到系统 PATH（shutil.which）
 """
 
@@ -41,6 +41,7 @@ import platform
 import shutil
 import subprocess
 import sys
+import time
 from pathlib import Path
 from typing import List, Optional, Tuple
 
@@ -51,6 +52,19 @@ _ENV_VARS = ('DEVECO_HOME', 'DEVECO_CLI_STUDIO_PATH', 'DEVECO_SDK_HOME', 'DEVECO
 _SKIP_DIRS = frozenset({
     'node_modules', '.git', '.gradle', '.cxx', 'caches', 'temp',
     '.idea', '__pycache__', '.hg', '.svn', 'build-cache',
+})
+
+# 模糊搜索的资源上限：环境变量可能指向海量文件目录，必须限制深度、
+# 访问目录数、命中数与总耗时，避免长时间阻塞和高内存占用。
+_MAX_FUZZY_DEPTH = 10
+_MAX_FUZZY_VISITED_DIRS = 20000
+_MAX_FUZZY_MATCHES = 8
+_MAX_FUZZY_SECONDS = 10.0
+
+# SDK 常见布局目录名，优先下探以在上限内尽快命中
+_PREFERRED_DIRS = frozenset({
+    'sdk', 'default', 'openharmony', 'native', 'llvm', 'bin',
+    'toolchains', 'ohos', 'command-line-tools',
 })
 
 
@@ -123,26 +137,56 @@ def _find_in_dir(bin_dir: Path, tool: str) -> Optional[Path]:
 
 
 def _collect_fuzzy_candidates(tool: str) -> List[Path]:
-    """从各环境变量根目录递归模糊搜索，返回所有命中的工具路径。
+    """从各环境变量根目录有界递归模糊搜索，返回命中的工具路径。
 
-    遍历根目录下所有子目录（跳过 _SKIP_DIRS 中的无关目录），收集名为
-    `<tool><suffix>` 的文件。同一文件经 resolve 去重。
+    使用显式栈做深度优先遍历，受 _MAX_FUZZY_DEPTH / _MAX_FUZZY_VISITED_DIRS /
+    _MAX_FUZZY_MATCHES / _MAX_FUZZY_SECONDS 四重上限约束，任一超限即停止；
+    跳过 _SKIP_DIRS、隐藏目录与符号链接目录（防止越界和环路），并优先下探
+    SDK 常见布局目录。同一文件经 resolve 去重。
     """
     suffix = _exe_suffix()
     target = f'{tool}{suffix}'
     matches: List[Path] = []
     seen = set()
+    visited_dirs = 0
+    deadline = time.monotonic() + _MAX_FUZZY_SECONDS
     for root in _env_roots():
-        for current, dirnames, filenames in os.walk(root):
-            # 剪枝：原地修改 dirnames 阻止 os.walk 进入无关目录
-            dirnames[:] = [d for d in dirnames if d.lower() not in _SKIP_DIRS]
-            if target not in filenames:
+        stack: List[Tuple[str, int]] = [(str(root), 0)]
+        while stack:
+            if len(matches) >= _MAX_FUZZY_MATCHES:
+                return matches
+            if visited_dirs >= _MAX_FUZZY_VISITED_DIRS or time.monotonic() > deadline:
+                return matches
+            current, depth = stack.pop()
+            visited_dirs += 1
+            subdirs: List[Tuple[str, int]] = []
+            try:
+                # 惰性迭代 scandir，避免超大目录一次性载入全部条目
+                with os.scandir(current) as scanner:
+                    for entry in scanner:
+                        name = entry.name
+                        try:
+                            is_dir = entry.is_dir()
+                        except OSError:
+                            continue
+                        if not is_dir:
+                            if name == target and len(matches) < _MAX_FUZZY_MATCHES:
+                                path = Path(entry.path).resolve()
+                                if path not in seen:
+                                    seen.add(path)
+                                    matches.append(path)
+                            continue
+                        # 符号链接目录可能成环或越出根目录，一律不进入
+                        if entry.is_symlink() or name.startswith('.') or name.lower() in _SKIP_DIRS:
+                            continue
+                        if depth + 1 <= _MAX_FUZZY_DEPTH:
+                            subdirs.append((entry.path, depth + 1))
+            except OSError:
+                # 无权限或路径失效：跳过该目录，继续其余搜索
                 continue
-            path = (Path(current) / target).resolve()
-            if path in seen:
-                continue
-            seen.add(path)
-            matches.append(path)
+            # 优先目录排到列表末尾，入栈后位于栈顶（后入先出）从而先被遍历
+            subdirs.sort(key=lambda item: 0 if os.path.basename(item[0]).lower() not in _PREFERRED_DIRS else 1)
+            stack.extend(subdirs)
     return matches
 
 

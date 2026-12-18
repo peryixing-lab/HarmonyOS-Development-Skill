@@ -17,15 +17,15 @@ Context是Stage模型的上下文基类，主要用于访问特定应用程序�
 ## 不同类型Context的继承和持有关系
 - 不同类型Context的继承关系如下：
 
-  ![context-inheritance](../../application-models/figures/context-inheritance.png)
+  ![context-inheritance](https://raw.githubusercontent.com/openharmony/docs/b84779874332bd7c2afee0ca3875494fa4793f1f/zh-cn/application-dev/application-models/figures/context-inheritance.png)
 
 - 不同类型Context的持有关系如下：
 
-  ![context-holding](../../application-models/figures/context-holding.png)
+  ![context-holding](https://raw.githubusercontent.com/openharmony/docs/b84779874332bd7c2afee0ca3875494fa4793f1f/zh-cn/application-dev/application-models/figures/context-holding.png)
 
 > **说明**
 >
-> [UIContext](../../reference/apis-arkui/arkts-apis-uicontext-uicontext.md)是指UI实例上下文，用于关联窗口与UI页面。与本文档中的应用上下文Context无直接关联，不存在继承或持有关系。
+> [UIContext](https://github.com/openharmony/docs/blob/b84779874332bd7c2afee0ca3875494fa4793f1f/zh-cn/application-dev/reference/apis-arkui/arkts-apis-uicontext-uicontext.md)是指UI实例上下文，用于关联窗口与UI页面。与本文档中的应用上下文Context无直接关联，不存在继承或持有关系。
 
 ## 导入模块
 
@@ -43,20 +43,20 @@ Context提供了ability或application的上下文的能力，包括访问特定�
 
 | 名称                  | 类型     | 只读   | 可选   | 说明                                                               |
 |---------------------| ------ | ---- | ---- |------------------------------------------------------------------|
-| resourceManager     | resmgr.[ResourceManager](../apis-localization-kit/js-apis-resource-manager.md#resourcemanager) | 否    | 否    | 资源管理对象。<br>**原子化服务API**：从API version 11开始，该接口支持在原子化服务中使用。 |
-| applicationInfo     | [ApplicationInfo](js-apis-bundleManager-applicationInfo.md) | 否    | 否    | 当前应用程序的信息。 <br>**原子化服务API**：从API version 11开始，该接口支持在原子化服务中使用。 |
-| cacheDir            | string | 否    | 否    | 缓存目录，详情参考[应用沙箱目录](../../file-management/app-sandbox-directory.md)。<br>**原子化服务API**：从API version 11开始，该接口支持在原子化服务中使用。 |
-| tempDir             | string | 否    | 否    | 临时目录，详情参考[应用沙箱目录](../../file-management/app-sandbox-directory.md)。<br/>**原子化服务API**：从API version 11开始，该接口支持在原子化服务中使用。 |
+| resourceManager     | resmgr.[ResourceManager](https://github.com/openharmony/docs/blob/b84779874332bd7c2afee0ca3875494fa4793f1f/zh-cn/application-dev/reference/apis-localization-kit/js-apis-resource-manager.md#resourcemanager) | 否    | 否    | 资源管理对象。<br>**原子化服务API**：从API version 11开始，该接口支持在原子化服务中使用。 |
+| applicationInfo     | [ApplicationInfo](https://github.com/openharmony/docs/blob/b84779874332bd7c2afee0ca3875494fa4793f1f/zh-cn/application-dev/reference/apis-ability-kit/js-apis-bundleManager-applicationInfo.md) | 否    | 否    | 当前应用程序的信息。 <br>**原子化服务API**：从API version 11开始，该接口支持在原子化服务中使用。 |
+| cacheDir            | string | 否    | 否    | 缓存目录，详情参考[应用沙箱目录](https://github.com/openharmony/docs/blob/b84779874332bd7c2afee0ca3875494fa4793f1f/zh-cn/application-dev/file-management/app-sandbox-directory.md)。<br>**原子化服务API**：从API version 11开始，该接口支持在原子化服务中使用。 |
+| tempDir             | string | 否    | 否    | 临时目录，详情参考[应用沙箱目录](https://github.com/openharmony/docs/blob/b84779874332bd7c2afee0ca3875494fa4793f1f/zh-cn/application-dev/file-management/app-sandbox-directory.md)。<br/>**原子化服务API**：从API version 11开始，该接口支持在原子化服务中使用。 |
 | resourceDir<sup>11+<sup>         | string | 否    | 否    | 资源目录。<br>**说明**：需要开发者手动在`\<module-name>\resource`路径下创建`resfile`目录。创建的`resfile`目录仅支持以只读方式访问。<br>**原子化服务API**：从API version 11开始，该接口支持在原子化服务中使用。 |
-| filesDir            | string | 否    | 否    | 文件目录，详情参考[应用沙箱目录](../../file-management/app-sandbox-directory.md)。<br/>**原子化服务API**：从API version 11开始，该接口支持在原子化服务中使用。 |
-| databaseDir         | string | 否    | 否    | 数据库目录，详情参考[应用沙箱目录](../../file-management/app-sandbox-directory.md)。<br/>**原子化服务API**：从API version 11开始，该接口支持在原子化服务中使用。 |
-| preferencesDir      | string | 否    | 否    | preferences目录，详情参考[应用沙箱目录](../../file-management/app-sandbox-directory.md)。<br/>**原子化服务API**：从API version 11开始，该接口支持在原子化服务中使用。 |
-| bundleCodeDir       | string | 否    | 否    | 安装包目录。不能拼接路径访问资源文件，请使用[资源管理接口](../apis-localization-kit/js-apis-resource-manager.md)访问资源，详情参考[应用沙箱目录](../../file-management/app-sandbox-directory.md)。<br/>**原子化服务API**：从API version 11开始，该接口支持在原子化服务中使用。 |
-| distributedFilesDir | string | 否    | 否    | 分布式文件目录，详情参考[应用沙箱目录](../../file-management/app-sandbox-directory.md)。<br/>**原子化服务API**：从API version 11开始，该接口支持在原子化服务中使用。 |
+| filesDir            | string | 否    | 否    | 文件目录，详情参考[应用沙箱目录](https://github.com/openharmony/docs/blob/b84779874332bd7c2afee0ca3875494fa4793f1f/zh-cn/application-dev/file-management/app-sandbox-directory.md)。<br/>**原子化服务API**：从API version 11开始，该接口支持在原子化服务中使用。 |
+| databaseDir         | string | 否    | 否    | 数据库目录，详情参考[应用沙箱目录](https://github.com/openharmony/docs/blob/b84779874332bd7c2afee0ca3875494fa4793f1f/zh-cn/application-dev/file-management/app-sandbox-directory.md)。<br/>**原子化服务API**：从API version 11开始，该接口支持在原子化服务中使用。 |
+| preferencesDir      | string | 否    | 否    | preferences目录，详情参考[应用沙箱目录](https://github.com/openharmony/docs/blob/b84779874332bd7c2afee0ca3875494fa4793f1f/zh-cn/application-dev/file-management/app-sandbox-directory.md)。<br/>**原子化服务API**：从API version 11开始，该接口支持在原子化服务中使用。 |
+| bundleCodeDir       | string | 否    | 否    | 安装包目录。不能拼接路径访问资源文件，请使用[资源管理接口](https://github.com/openharmony/docs/blob/b84779874332bd7c2afee0ca3875494fa4793f1f/zh-cn/application-dev/reference/apis-localization-kit/js-apis-resource-manager.md)访问资源，详情参考[应用沙箱目录](https://github.com/openharmony/docs/blob/b84779874332bd7c2afee0ca3875494fa4793f1f/zh-cn/application-dev/file-management/app-sandbox-directory.md)。<br/>**原子化服务API**：从API version 11开始，该接口支持在原子化服务中使用。 |
+| distributedFilesDir | string | 否    | 否    | 分布式文件目录，详情参考[应用沙箱目录](https://github.com/openharmony/docs/blob/b84779874332bd7c2afee0ca3875494fa4793f1f/zh-cn/application-dev/file-management/app-sandbox-directory.md)。<br/>**原子化服务API**：从API version 11开始，该接口支持在原子化服务中使用。 |
 | cloudFileDir<sup>12+</sup>        | string | 否    | 否    | 云文件目录。<br>**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。    |
 | logFileDir<sup>22+</sup>        | string | 否    | 否    | 日志文件目录。<br>**原子化服务API**：从API version 22开始，该接口支持在原子化服务中使用。    |
-| eventHub            | [EventHub](js-apis-inner-application-eventHub.md) | 否    | 否    | 事件中心，提供订阅、取消订阅、触发事件对象。<br>**原子化服务API**：从API version 11开始，该接口支持在原子化服务中使用。 |
-| area                | contextConstant.[AreaMode](js-apis-app-ability-contextConstant.md#areamode) | 否    | 否    | 文件分区信息，按加密等级[AreaMode](js-apis-app-ability-contextConstant.md#areamode) 进行分区。<br>**原子化服务API**：从API version 11开始，该接口支持在原子化服务中使用。 |
+| eventHub            | [EventHub](https://github.com/openharmony/docs/blob/b84779874332bd7c2afee0ca3875494fa4793f1f/zh-cn/application-dev/reference/apis-ability-kit/js-apis-inner-application-eventHub.md) | 否    | 否    | 事件中心，提供订阅、取消订阅、触发事件对象。<br>**原子化服务API**：从API version 11开始，该接口支持在原子化服务中使用。 |
+| area                | contextConstant.[AreaMode](https://github.com/openharmony/docs/blob/b84779874332bd7c2afee0ca3875494fa4793f1f/zh-cn/application-dev/reference/apis-ability-kit/js-apis-app-ability-contextConstant.md#areamode) | 否    | 否    | 文件分区信息，按加密等级[AreaMode](https://github.com/openharmony/docs/blob/b84779874332bd7c2afee0ca3875494fa4793f1f/zh-cn/application-dev/reference/apis-ability-kit/js-apis-app-ability-contextConstant.md#areamode) 进行分区。<br>**原子化服务API**：从API version 11开始，该接口支持在原子化服务中使用。 |
 | processName<sup>18+</sup> | string | 否   | 否 | 当前应用的进程名。<br/>**原子化服务API**：从API version 18开始，该接口支持在原子化服务中使用。 |
 
 ### createModuleContext<sup>(deprecated)</sup>
@@ -69,7 +69,7 @@ createModuleContext(moduleName: string): Context
 >
 > - 仅支持获取本应用中其他Module的Context和应用内HSP的Context，不支持获取其他应用的Context。
 >
-> - 从API version 9 开始支持，从API version 12 开始废弃，建议使用[application.createModuleContext](./js-apis-app-ability-application.md#applicationcreatemodulecontext)替代，否则可能导致资源获取异常。
+> - 从API version 9 开始支持，从API version 12 开始废弃，建议使用[application.createModuleContext](https://github.com/openharmony/docs/blob/b84779874332bd7c2afee0ca3875494fa4793f1f/zh-cn/application-dev/reference/apis-ability-kit/js-apis-app-ability-application.md#applicationcreatemodulecontext)替代，否则可能导致资源获取异常。
 >
 > - 由于创建模块上下文的过程涉及资源查询与初始化，耗时相对较长，在对应用流畅性要求较高的场景下，不建议频繁或多次调用createModuleContext接口创建多个Context实例，以免影响用户体验。
 
@@ -91,7 +91,7 @@ createModuleContext(moduleName: string): Context
 
 **错误码**：
 
-以下错误码详细介绍请参考[通用错误码](../errorcode-universal.md)。
+以下错误码详细介绍请参考[通用错误码](https://github.com/openharmony/docs/blob/b84779874332bd7c2afee0ca3875494fa4793f1f/zh-cn/application-dev/reference/errorcode-universal.md)。
 
 | 错误码ID | 错误信息 |
 | ------- | -------------------------------- |
@@ -130,11 +130,11 @@ getApplicationContext(): ApplicationContext
 
 | 类型 | 说明 |
 | -------- | -------- |
-| [ApplicationContext](js-apis-inner-application-applicationContext.md) | 应用上下文。 |
+| [ApplicationContext](https://github.com/openharmony/docs/blob/b84779874332bd7c2afee0ca3875494fa4793f1f/zh-cn/application-dev/reference/apis-ability-kit/js-apis-inner-application-applicationContext.md) | 应用上下文。 |
 
 **错误码**：
 
-以下错误码详细介绍请参考[通用错误码](../errorcode-universal.md)。
+以下错误码详细介绍请参考[通用错误码](https://github.com/openharmony/docs/blob/b84779874332bd7c2afee0ca3875494fa4793f1f/zh-cn/application-dev/reference/errorcode-universal.md)。
 
 | 错误码ID | 错误信息 |
 | ------- | -------------------------------- |
@@ -173,7 +173,7 @@ getGroupDir(dataGroupID: string): Promise\<string>
 
 | 参数名       | 类型                     | 必填   | 说明            |
 | -------- | ---------------------- | ---- | ------------- |
-| [dataGroupID](../apis-arkdata/js-apis-data-preferences.md#options10) | string | 是    | 原子化服务类型的应用创建时，系统会指定分配唯一Group ID。 |
+| [dataGroupID](js-apis-data-preferences.md#options10) | string | 是    | 原子化服务类型的应用创建时，系统会指定分配唯一Group ID。 |
 
 **返回值：**
 
@@ -183,7 +183,7 @@ getGroupDir(dataGroupID: string): Promise\<string>
 
 **错误码：**
 
-以下错误码详细介绍请参考[通用错误码](../errorcode-universal.md)和[元能力子系统错误码](errorcode-ability.md)。
+以下错误码详细介绍请参考[通用错误码](https://github.com/openharmony/docs/blob/b84779874332bd7c2afee0ca3875494fa4793f1f/zh-cn/application-dev/reference/errorcode-universal.md)和[元能力子系统错误码](https://github.com/openharmony/docs/blob/b84779874332bd7c2afee0ca3875494fa4793f1f/zh-cn/application-dev/reference/apis-ability-kit/errorcode-ability.md)。
 
 | 错误码ID | 错误信息 |
 | ------- | -------------------------------- |
@@ -226,12 +226,12 @@ getGroupDir(dataGroupID: string, callback: AsyncCallback\<string>): void
 
 | 参数名       | 类型                     | 必填   | 说明            |
 | -------- | ---------------------- | ---- | ------------- |
-| [dataGroupID](../apis-arkdata/js-apis-data-preferences.md#options10) | string | 是    | 原子化服务类型的应用创建时，系统会指定分配唯一Group ID。 |
+| [dataGroupID](js-apis-data-preferences.md#options10) | string | 是    | 原子化服务类型的应用创建时，系统会指定分配唯一Group ID。 |
 | callback | AsyncCallback\<string> | 是    | 回调函数。当获取共享目录成功，err为undefined，data为对应的共享目录，如果不存在则返回为空；否则为错误对象。<br>**说明**：仅支持应用el2加密级别。|
 
 **错误码：**
 
-以下错误码详细介绍请参考[通用错误码](../errorcode-universal.md)和[元能力子系统错误码](errorcode-ability.md)。
+以下错误码详细介绍请参考[通用错误码](https://github.com/openharmony/docs/blob/b84779874332bd7c2afee0ca3875494fa4793f1f/zh-cn/application-dev/reference/errorcode-universal.md)和[元能力子系统错误码](https://github.com/openharmony/docs/blob/b84779874332bd7c2afee0ca3875494fa4793f1f/zh-cn/application-dev/reference/apis-ability-kit/errorcode-ability.md)。
 
 | 错误码ID | 错误信息 |
 | ------- | -------------------------------- |
@@ -274,7 +274,7 @@ createAreaModeContext(areaMode: contextConstant.AreaMode): Context
 
 | 参数名   | 类型                                                         | 必填 | 说明                     |
 | -------- | ------------------------------------------------------------ | ---- | ------------------------ |
-| areaMode | [contextConstant.AreaMode](js-apis-app-ability-contextConstant.md#areamode) | 是   | 指定的数据加密等级。 |
+| areaMode | [contextConstant.AreaMode](https://github.com/openharmony/docs/blob/b84779874332bd7c2afee0ca3875494fa4793f1f/zh-cn/application-dev/reference/apis-ability-kit/js-apis-app-ability-contextConstant.md#areamode) | 是   | 指定的数据加密等级。 |
 
 **返回值：**
 
@@ -306,7 +306,7 @@ export default class EntryAbility extends UIAbility {
 
 createDisplayContext(displayId: number): Context
 
-根据指定的物理屏幕ID创建带有屏幕信息（包括屏幕密度[ScreenDensity](../apis-localization-kit/js-apis-resource-manager.md#screendensity)和屏幕方向[Direction](../apis-localization-kit/js-apis-resource-manager.md#direction)）的应用上下文。
+根据指定的物理屏幕ID创建带有屏幕信息（包括屏幕密度[ScreenDensity](https://github.com/openharmony/docs/blob/b84779874332bd7c2afee0ca3875494fa4793f1f/zh-cn/application-dev/reference/apis-localization-kit/js-apis-resource-manager.md#screendensity)和屏幕方向[Direction](https://github.com/openharmony/docs/blob/b84779874332bd7c2afee0ca3875494fa4793f1f/zh-cn/application-dev/reference/apis-localization-kit/js-apis-resource-manager.md#direction)）的应用上下文。
 
 **原子化服务API**：从API version 15开始，该接口支持在原子化服务中使用。
 
@@ -316,7 +316,7 @@ createDisplayContext(displayId: number): Context
 
 | 参数名   | 类型                                                         | 必填 | 说明                     |
 | -------- | ------------------------------------------------------------ | ---- | ------------------------ |
-| [displayId](../apis-arkui/arkts-apis-window-i.md#windowproperties) | number | 是    | 物理屏幕ID。 |
+| [displayId](https://github.com/openharmony/docs/blob/b84779874332bd7c2afee0ca3875494fa4793f1f/zh-cn/application-dev/reference/apis-arkui/arkts-apis-window-i.md#windowproperties) | number | 是    | 物理屏幕ID。 |
 
 **返回值：**
 
@@ -326,7 +326,7 @@ createDisplayContext(displayId: number): Context
 
 **错误码：**
 
-以下错误码详细介绍请参考[通用错误码](../errorcode-universal.md)。
+以下错误码详细介绍请参考[通用错误码](https://github.com/openharmony/docs/blob/b84779874332bd7c2afee0ca3875494fa4793f1f/zh-cn/application-dev/reference/errorcode-universal.md)。
 
 | 错误码ID | 错误信息                                                     |
 | -------- | ------------------------------------------------------------ |
@@ -367,7 +367,7 @@ contextType(contextType: contextConstant.ContextType): boolean
 
 | 参数名   | 类型                                                         | 必填 | 说明                     |
 | -------- | ------------------------------------------------------------ | ---- | ------------------------ |
-| contextType | [contextConstant.ContextType](js-apis-app-ability-contextConstant.md#contexttype) | 是    | 上下文类型。 |
+| contextType | [contextConstant.ContextType](https://github.com/openharmony/docs/blob/b84779874332bd7c2afee0ca3875494fa4793f1f/zh-cn/application-dev/reference/apis-ability-kit/js-apis-app-ability-contextConstant.md#contexttype) | 是    | 上下文类型。 |
 
 **返回值：**
 

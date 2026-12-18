@@ -92,6 +92,7 @@
       "assertions": [
         { "text": "任务数据定义了 interface（含 id/title/status 等字段）", "type": "contains_pattern" },
         { "text": "状态切换逻辑使用逐字段赋值而非 { ...task, status: newStatus }", "type": "arkts_compliance" },
+        { "text": "业务对象字面量有明确的 Task 或其他 interface 类型上下文", "type": "arkts_compliance" },
         { "text": "计数使用普通方法（如 getCount()）而非 get 访问器", "type": "arkts_compliance" },
         { "text": "@State 变量类型使用 string 而非字符串联合字面量", "type": "arkts_compliance" },
         { "text": "箭头函数参数有显式类型标注", "type": "arkts_compliance" },

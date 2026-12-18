@@ -21,7 +21,7 @@ import { abilityManager } from '@kit.AbilityKit';
 
 ## AbilityState<sup>14+</sup>
 
-Ability的状态，该类型为枚举，可配合[AbilityRunningInfo](js-apis-inner-application-abilityRunningInfo.md)返回Ability的状态。
+Ability的状态，该类型为枚举，可配合[AbilityRunningInfo](https://github.com/openharmony/docs/blob/b84779874332bd7c2afee0ca3875494fa4793f1f/zh-cn/application-dev/reference/apis-ability-kit/js-apis-inner-application-abilityRunningInfo.md)返回Ability的状态。
 
 **系统能力**：SystemCapability.Ability.AbilityRuntime.Core
 
@@ -53,11 +53,11 @@ getAbilityRunningInfos(): Promise\<Array\<AbilityRunningInfo>>
 
 | 类型                                       | 说明      |
 | ---------------------------------------- | ------- |
-| Promise\<Array\<[AbilityRunningInfo](js-apis-inner-application-abilityRunningInfo.md)>> | Promise对象，返回UIAbility运行时的相关信息。开发者可在此进行错误处理或其他自定义处理。 |
+| Promise\<Array\<[AbilityRunningInfo](https://github.com/openharmony/docs/blob/b84779874332bd7c2afee0ca3875494fa4793f1f/zh-cn/application-dev/reference/apis-ability-kit/js-apis-inner-application-abilityRunningInfo.md)>> | Promise对象，返回UIAbility运行时的相关信息。开发者可在此进行错误处理或其他自定义处理。 |
 
 **错误码**：
 
-以下错误码详细介绍请参考[元能力子系统错误码](errorcode-ability.md)。
+以下错误码详细介绍请参考[元能力子系统错误码](https://github.com/openharmony/docs/blob/b84779874332bd7c2afee0ca3875494fa4793f1f/zh-cn/application-dev/reference/apis-ability-kit/errorcode-ability.md)。
 
 | 错误码ID | 错误信息 |
 | ------- | -------- |
@@ -94,7 +94,7 @@ restartSelfAtomicService(context: Context): void
 >
 > - 当前仅支持以独立窗口方式拉起原子化服务。
 >
-> - 在调用本接口成功后的3秒内，再次调用本接口、[ApplicationContext.restartApp()](js-apis-inner-application-applicationContext.md#applicationcontextrestartapp12)或[UIAbilityContext.restartApp()](js-apis-inner-application-uiAbilityContext.md#restartapp22)接口中的任一接口，系统将返回错误码16000064。
+> - 在调用本接口成功后的3秒内，再次调用本接口、[ApplicationContext.restartApp()](https://github.com/openharmony/docs/blob/b84779874332bd7c2afee0ca3875494fa4793f1f/zh-cn/application-dev/reference/apis-ability-kit/js-apis-inner-application-applicationContext.md#applicationcontextrestartapp12)或[UIAbilityContext.restartApp()](js-apis-inner-application-uiAbilityContext.md#restartapp22)接口中的任一接口，系统将返回错误码16000064。
 
 
 **模型约束**：此接口仅可在Stage模型下使用。
@@ -111,7 +111,7 @@ restartSelfAtomicService(context: Context): void
 
 **错误码**：
 
-以下错误码详细介绍请参考[元能力子系统错误码](errorcode-ability.md)。
+以下错误码详细介绍请参考[元能力子系统错误码](https://github.com/openharmony/docs/blob/b84779874332bd7c2afee0ca3875494fa4793f1f/zh-cn/application-dev/reference/apis-ability-kit/errorcode-ability.md)。
 
 | 错误码ID | 错误信息 |
 | ------- | -------- |
@@ -142,7 +142,7 @@ export default class EntryAbility extends EmbeddableUIAbility {
 
 isEmbeddedUIExtensionSupported(): boolean
 
-开发者通过调用该接口判断[EmbeddedUIExtensionAbility](../../application-models/embeddeduiextensionability.md)是否可以在当前设备上使用。
+开发者通过调用该接口判断[EmbeddedUIExtensionAbility](https://github.com/openharmony/docs/blob/b84779874332bd7c2afee0ca3875494fa4793f1f/zh-cn/application-dev/application-models/embeddeduiextensionability.md)是否可以在当前设备上使用。
 
 **起始版本**：26.0.0
 
@@ -154,7 +154,7 @@ isEmbeddedUIExtensionSupported(): boolean
 
 | 类型 | 说明 |
 | -------- | -------- |
-| boolean | 当前设备是否支持[EmbeddedUIExtensionAbility](../../application-models/embeddeduiextensionability.md)。返回true表示当前设备支持；返回false表示当前设备不支持。 |
+| boolean | 当前设备是否支持[EmbeddedUIExtensionAbility](https://github.com/openharmony/docs/blob/b84779874332bd7c2afee0ca3875494fa4793f1f/zh-cn/application-dev/application-models/embeddeduiextensionability.md)。返回true表示当前设备支持；返回false表示当前设备不支持。 |
 
 **示例：**
 
@@ -179,7 +179,7 @@ AbilityRunningInfo二级模块。
 
 | 类型 | 说明 |
 | --- | --- |
-| [_AbilityRunningInfo](js-apis-inner-application-abilityRunningInfo.md) | AbilityRunningInfo二级模块，提供对Ability运行的相关信息和状态的定义。 |
+| [_AbilityRunningInfo](https://github.com/openharmony/docs/blob/b84779874332bd7c2afee0ca3875494fa4793f1f/zh-cn/application-dev/reference/apis-ability-kit/js-apis-inner-application-abilityRunningInfo.md) | AbilityRunningInfo二级模块，提供对Ability运行的相关信息和状态的定义。 |
 
 ## AbilityStateData<sup>14+</sup>
 
@@ -191,4 +191,4 @@ AbilityStateData二级模块。
 
 | 类型 | 说明 |
 | --- | --- |
-| [_AbilityStateData.default](js-apis-inner-application-abilityStateData.md) | AbilityStateData二级模块，提供Ability状态信息。 |
+| [_AbilityStateData.default](https://github.com/openharmony/docs/blob/b84779874332bd7c2afee0ca3875494fa4793f1f/zh-cn/application-dev/reference/apis-ability-kit/js-apis-inner-application-abilityStateData.md) | AbilityStateData二级模块，提供Ability状态信息。 |

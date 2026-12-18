@@ -5,8 +5,8 @@
 
 用法：python validate_references.py
 
-── 编辑 Reference 时请先读 TODO.md 里的"Reference 写作硬约束" ──
-精简版要点：
+编辑 Reference 时请同步更新 INSTRUCTIONS.md 的组件索引和 FILES.md 的分发清单。
+写作要求：
   1. API 必须可溯源——原文没有就不要发明，模型会直接照抄；
   2. 第 9 节速查只做第 5 节的压缩，禁止新增行；
   3. 语义冲突时以官方示例为准，引用示例行号作为依据；
@@ -14,7 +14,6 @@
   5. 关键词兜底词禁用 `interface` / `@State` / `import` 等高频词。
 """
 
-import os
 import re
 import sys
 import json
@@ -27,11 +26,8 @@ sys.stderr.reconfigure(encoding='utf-8')
 SKILL_DIR = Path(__file__).resolve().parent.parent
 REFS_DIR = SKILL_DIR / "references"
 SKILL_MD = SKILL_DIR / "INSTRUCTIONS.md"
-REPO_ROOT = SKILL_DIR.parent.parent
-README_MD = REPO_ROOT / "README.md"
-TODO_MD = SKILL_DIR / "TODO.md"
+MANIFEST = SKILL_DIR / "FILES.md"
 EVALS_JSON = SKILL_DIR / "evals" / "evals.json"
-ARKTS_COMPAT_MD = REPO_ROOT / "ARKTS_COMPAT_ISSUES.md"
 
 # ArkTS 五条硬红线的主题关键词:每条规则必须命中其中一个"强关键词",
 # 视为该处文件包含了这条规则(允许两处文件用不同措辞)。
@@ -96,40 +92,56 @@ def check_template_compliance():
             add(name, "WARN", f"反面示例中 ❌ 标记只有 {bad_markers} 个，建议至少 2 个")
 
 
-# ── 2. INSTRUCTIONS.md 索引 ↔ 实际文件对齐 ──────────────────────
+# ── 2. 组件分类索引和数量声明 ───────────────────────────
 def check_index_alignment():
-    skill_content = SKILL_MD.read_text(encoding="utf-8")
-    actual_files = {f.stem for f in REFS_DIR.glob("*.md")}
-
-    # 从 INSTRUCTIONS.md 的 markdown 链接中提取 references/XXX.md
+    content = SKILL_MD.read_text(encoding="utf-8")
+    index = content.partition("## 组件参考索引")[2].split("\n## ", 1)[0]
+    actual = {f.name for f in REFS_DIR.glob("*.md")}
     linked = set()
-    for m in re.finditer(r'\[references/(\w+)\.md\]', skill_content):
-        linked.add(m.group(1))
-
-    missing_in_skill = actual_files - linked
-    missing_on_disk = linked - actual_files
-
-    for name in sorted(missing_in_skill):
-        add("INSTRUCTIONS.md", "ERROR", f"文件 {name}.md 存在但未出现在索引表中")
-    for name in sorted(missing_on_disk):
-        add("INSTRUCTIONS.md", "ERROR", f"索引表引用了 {name}.md 但文件不存在")
-
-
-# ── 3. 数量一致性（README / INSTRUCTIONS / TODO 声称的数字） ──────
-def check_count_consistency():
-    actual_count = len(list(REFS_DIR.glob("*.md")))
-
-    for path, label in [(SKILL_MD, "INSTRUCTIONS.md"), (README_MD, "README.md"), (TODO_MD, "TODO.md")]:
-        if not path.exists():
-            add(label, "WARN", f"文件不存在，跳过数量校验")
+    hds = 0
+    category = ""
+    for line in index.splitlines():
+        if line.startswith("### "):
+            category = line[4:]
+        if not line.startswith("|"):
             continue
-        content = path.read_text(encoding="utf-8")
-        # 匹配 "38 个组件" / "38 个高频组件" / "38 个 Reference" 等紧凑声明
-        for m in re.finditer(r'(\d+)\s*个\s*(?:高频\s*)?(?:组件|Reference|component)', content):
-            claimed = int(m.group(1))
-            if claimed != actual_count:
-                add(label, "ERROR",
-                    f"声称 {claimed} 个组件，实际 {actual_count} 个 → 行内容：{m.group(0)[:60]}")
+        for label, target in re.findall(r'\[references/([\w-]+\.md)\]\(([^)]+)\)', line):
+            if target != f"references/{label}" or label in linked or not category:
+                add("INSTRUCTIONS.md", "ERROR", f"组件索引路径错误、重复或缺少分类：{line}")
+            linked.add(label)
+            if category.startswith("HDS 组件"):
+                hds += 1
+
+    for name in sorted(actual - linked):
+        add("INSTRUCTIONS.md", "ERROR", f"文件 {name} 存在但未出现在组件索引中")
+    for name in sorted(linked - actual):
+        add("INSTRUCTIONS.md", "ERROR", f"组件索引引用了 {name} 但文件不存在")
+
+    for pattern, label, count in [
+        (r'(\d+)\s*个\s*(?:高频\s*)?组件', "组件", len(actual)),
+        (r'(\d+)\s*个\s*HDS 组件', "HDS 组件", hds),
+    ]:
+        claims = re.findall(pattern, content)
+        if not claims or any(int(n) != count for n in claims):
+            add("INSTRUCTIONS.md", "ERROR", f"{label}数量声明 {claims} 与实际数量 {count} 不符")
+
+
+# ── 3. 分发清单与实际文件对齐，包括 patterns/ ─────────────
+def check_manifest():
+    listed = set()
+    for line in MANIFEST.read_text(encoding="utf-8").splitlines():
+        path = line.strip()
+        if not path or path.startswith("#"):
+            continue
+        if path in listed or not (SKILL_DIR / path).is_file():
+            add("FILES.md", "ERROR", f"清单条目重复或文件不存在：{path}")
+        listed.add(path)
+
+    required = [SKILL_MD, EVALS_JSON, Path(__file__).resolve(), *REFS_DIR.rglob("*.md")]
+    for path in required:
+        name = path.relative_to(SKILL_DIR).as_posix()
+        if name not in listed:
+            add("FILES.md", "ERROR", f"分发清单遗漏 {name}")
 
 
 # ── 4. 正例代码中的 ArkTS 合规检查 ──────────────────────────
@@ -165,31 +177,7 @@ def check_arkts_compliance():
                     add(name, "WARN", f"第 {i} 行正例代码疑似包含禁止语法 [{desc}]：{line.strip()[:80]}")
 
 
-# ── 5. TODO.md 分类数字加总 ──────────────────────────────
-def check_todo_category_sum():
-    if not TODO_MD.exists():
-        return
-    content = TODO_MD.read_text(encoding="utf-8")
-    # 匹配 "基础交互 9 / 文本输入 5 / ... / 其他 3 [/ HDS 组件 2]" 这类模式
-    # HDS 组件分类为可选(向下兼容老版本没有 HDS 的写法)
-    m = re.search(
-        r'基础交互\s*(\d+).*?文本输入\s*(\d+).*?数据展示\s*(\d+).*?选择器\s*(\d+)'
-        r'.*?导航布局\s*(\d+).*?弹窗浮层\s*(\d+).*?其他\s*(\d+)'
-        r'(?:.*?HDS\s*组件\s*(\d+))?',
-        content,
-    )
-    if m:
-        nums = [int(m.group(i)) for i in range(1, 8)]
-        if m.group(8):
-            nums.append(int(m.group(8)))
-        total = sum(nums)
-        actual_count = len(list(REFS_DIR.glob("*.md")))
-        if total != actual_count:
-            add("TODO.md", "ERROR",
-                f"分类加总 {'+'.join(map(str, nums))}={total}，实际文件 {actual_count} 个")
-
-
-# ── 6. 完整代码示例必须包含 @Entry 代码块 ─────────────────
+# ── 5. 完整代码示例必须包含 @Entry 代码块 ─────────────────
 def check_entry_example():
     """每份 Reference 的 `## 7. 完整代码示例` 段落必须至少包含一个 @Entry struct。
 
@@ -208,7 +196,7 @@ def check_entry_example():
             add(name, "WARN", "完整代码示例中缺少 @Entry struct，建议给出可直接运行的入口组件")
 
 
-# ── 7. API 速查表至少 3 行数据 ─────────────────────────
+# ── 6. API 速查表至少 3 行数据 ─────────────────────────
 def check_api_table_size():
     """`## 9. API 速查` 里的表格数据行 ≥ 3 行，避免草率表格。"""
     for md in sorted(REFS_DIR.glob("*.md")):
@@ -237,7 +225,7 @@ def check_api_table_size():
             add(name, "WARN", f"API 速查表只有 {data_rows} 行数据，建议 ≥ 3 行")
 
 
-# ── 8. 交叉引用:文中指向的其他 Reference 必须存在 ────────
+# ── 7. 交叉引用:文中指向的其他 Reference 必须存在 ────────
 def check_cross_refs():
     """文档中以 [Xxx](Xxx.md) 形式引用到同目录其他 Reference 时,目标必须存在。"""
     actual = {f.name for f in REFS_DIR.glob("*.md")}
@@ -253,31 +241,18 @@ def check_cross_refs():
                 add(name, "WARN", f"交叉引用 [{target}] 指向的文件在 references/ 下不存在")
 
 
-# ── 9. ArkTS 5 条规则在权威/内联两处同源文件中都存在 ─────────────
-def check_arkts_rules_sync():
-    """ArkTS 语法限制应在两处保持一致:
-
-    - repo-root/ARKTS_COMPAT_ISSUES.md            权威详细版
-    - INSTRUCTIONS.md（能力指令文件）        Skill 内联精简版
-
-    检查原则:两处都必须提到全部 5 条规则主题(用关键词匹配,允许措辞不同)。
-    任一文件漏条,报 ERROR;文件不存在时报 WARN 并跳过。
-    """
-    targets = [
-        ("ARKTS_COMPAT_ISSUES.md",         ARKTS_COMPAT_MD),
-        ("INSTRUCTIONS.md", SKILL_MD),
-    ]
-
-    texts: dict[str, str] = {}
-    for label, path in targets:
-        if not path.exists():
-            add(label, "WARN", "ArkTS 规则同源文件不存在,一致性检查跳过")
-            continue
-        texts[label] = path.read_text(encoding="utf-8")
-
-    if len(texts) < 2:
-        return  # 少于 2 处没法对比
-
+# ── 8. 指令与评测断言必须覆盖相同的五条 ArkTS 规则 ─────────
+def check_arkts_rules_sync(data):
+    content = SKILL_MD.read_text(encoding="utf-8")
+    texts = {
+        "INSTRUCTIONS.md": content.partition("## ArkTS 语法限制")[2].split("\n## ", 1)[0],
+        "evals.json": "\n".join(
+            assertion["text"]
+            for case in data["evals"]
+            for assertion in case.get("assertions", [])
+            if assertion.get("type") == "arkts_compliance"
+        ),
+    }
     for rule_name, keywords in ARKTS_RULE_THEMES:
         patterns = [re.compile(kw) for kw in keywords]
         for label, content in texts.items():
@@ -303,9 +278,6 @@ ARKTS_PRIMITIVES: set[str] = {
 # 父组件收编的子组件/样式类 —— 出现在 eval 里时应落到父组件 Reference。
 # 只在"父 Reference 已经存在"时才收编,否则无法触发真正的缺失告警。
 #
-# 注意:Tabs.md 目前尚未落地,对应 `TabContent` / `BottomTabBarStyle` /
-# `SubTabBarStyle` 暂不收编。一旦 Tabs.md 补上、INSTRUCTIONS.md 索引里新增
-# `` `Tabs` ``,再把它们挪回这里。
 CHILD_TO_PARENT: dict[str, str] = {
     "ListItem":          "List",
     "ListItemGroup":     "List",
@@ -315,28 +287,14 @@ CHILD_TO_PARENT: dict[str, str] = {
 }
 
 
-# ── 10. evals.json 考到的组件都能在 references/ 解析到 ───
-def check_evals_coverage():
+# ── 9. evals.json 考到的组件都能在 references/ 解析到 ───
+def check_evals_coverage(data):
     """evals.json 里提到的组件,都必须能解析到 references/ 下某份 Reference。
 
     只对"INSTRUCTIONS.md 组件索引表里用反引号明确列出的组件"判 ERROR,这样能避免
     把 ForEach / LongPress 等语法/枚举误判成组件。子组件(ListItem / MenuItem 等)
     自动回落到父组件 Reference。
     """
-    if not EVALS_JSON.exists():
-        add("evals.json", "WARN", "文件不存在,覆盖率检查跳过")
-        return
-
-    try:
-        data = json.loads(EVALS_JSON.read_text(encoding="utf-8"))
-    except json.JSONDecodeError as e:
-        add("evals.json", "ERROR", f"JSON 解析失败:{e}")
-        return
-
-    if not SKILL_MD.exists():
-        add("evals.json", "WARN", "INSTRUCTIONS.md 不存在,覆盖率检查跳过")
-        return
-
     skill_content = SKILL_MD.read_text(encoding="utf-8")
     reference_names = {f.stem for f in REFS_DIR.glob("*.md")}
 
@@ -377,69 +335,6 @@ def check_evals_coverage():
                 f"用例 {eid} 涉及组件 `{name}` 但 references/{name}.md 不存在")
 
 
-# ── 11. README 目录树 ↔ 实际文件对齐 ──────────────────────
-def check_readme_tree():
-    if not README_MD.exists():
-        return
-    content = README_MD.read_text(encoding="utf-8")
-    actual_files = {f.name for f in REFS_DIR.glob("*.md")}
-
-    tree_files = set()
-    in_refs_block = False
-    # 当前是否在 references/ 的某个子目录里面(如 patterns/)。
-    # 记录子目录所在行的缩进长度:若后续行缩进更深 → 仍在子目录;缩进同等或更浅 → 退出子目录。
-    # 这样即便 patterns/ 之后再在 references/ 根目录里加文件,也不会被静默漏检。
-    subdir_indent: int | None = None
-
-    def _indent_of(s: str) -> int:
-        """返回 tree 行里 `├`/`└` 之前的前缀字符数,用于比较深度;无则 -1。"""
-        mi = re.match(r'^(.*?)[├└]', s)
-        return len(mi.group(1)) if mi else -1
-
-    for line in content.split("\n"):
-        if "references/" in line and "├" not in line and "│" not in line:
-            continue
-        if re.search(r'references/?$', line):
-            in_refs_block = True
-            subdir_indent = None
-            continue
-        if not in_refs_block:
-            continue
-
-        indent = _indent_of(line)
-
-        # 如果当前处于某个子目录块里,检查是否退出。
-        if subdir_indent is not None:
-            if indent > subdir_indent:
-                # 缩进更深 → 子目录内的文件,跳过(patterns/ 下的 .md 不参与根对齐)
-                continue
-            # 缩进同级或更浅 → 退出子目录,继续后面的正常处理
-            subdir_indent = None
-
-        # 检测是否退出整个 references/ 块(同级的 evals/ / INSTRUCTIONS.md / TODO.md)
-        if re.search(r'[├└].*?(?:evals|TODO|INSTRUCTIONS)', line):
-            in_refs_block = False
-            continue
-
-        # 子目录开始(如 patterns/):记录缩进,后续判断退出
-        if re.search(r'[├└].*?[A-Za-z0-9_-]+/\s*(?:#.*)?$', line):
-            subdir_indent = indent
-            continue
-
-        # 普通根级 .md
-        m = re.search(r'[├└│].*?([\w-]+\.md)', line)
-        if m:
-            tree_files.add(m.group(1))
-
-    missing_in_tree = actual_files - tree_files
-    extra_in_tree = tree_files - actual_files
-
-    for name in sorted(missing_in_tree):
-        add("README.md", "WARN", f"文件 {name} 存在但未在 README 目录树中列出")
-    for name in sorted(extra_in_tree):
-        add("README.md", "ERROR", f"README 目录树列出了 {name} 但文件不存在")
-
-
 # ── 运行 ──────────────────────────────────────────────────
 def main():
     print("=" * 60)
@@ -451,17 +346,25 @@ def main():
     print(f"指令文件路径：{SKILL_MD}")
     print()
 
+    for path in (SKILL_MD, MANIFEST, EVALS_JSON):
+        if not path.is_file():
+            print(f"ERROR: 缺少校验文件 {path}", file=sys.stderr)
+            return 1
+    try:
+        data = json.loads(EVALS_JSON.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as error:
+        print(f"ERROR: {EVALS_JSON}: {error}", file=sys.stderr)
+        return 1
+
     check_template_compliance()
     check_index_alignment()
-    check_count_consistency()
+    check_manifest()
     check_arkts_compliance()
     check_entry_example()
     check_api_table_size()
     check_cross_refs()
-    check_arkts_rules_sync()
-    check_evals_coverage()
-    check_todo_category_sum()
-    check_readme_tree()
+    check_arkts_rules_sync(data)
+    check_evals_coverage(data)
 
     errors = [i for i in issues if i.level == "ERROR"]
     warns = [i for i in issues if i.level == "WARN"]
@@ -481,7 +384,7 @@ def main():
             print(f"  WARN   [{iss.file}] {iss.message}")
 
     print(f"\n总计：{len(errors)} 错误，{len(warns)} 警告")
-    return 1 if errors else 0
+    return 1 if issues else 0
 
 
 if __name__ == "__main__":

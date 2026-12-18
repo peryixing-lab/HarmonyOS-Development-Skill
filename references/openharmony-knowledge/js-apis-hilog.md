@@ -250,7 +250,7 @@ setMinLogLevel(level: LogLevel): void
 
 > **注意：**
 >
-> 如果设置的日志级别低于[全局日志级别](../../dfx/hilog.md#查看和设置日志级别)，设置不生效。
+> 如果设置的日志级别低于[全局日志级别](https://github.com/openharmony/docs/blob/b84779874332bd7c2afee0ca3875494fa4793f1f/zh-cn/application-dev/dfx/hilog.md#查看和设置日志级别)，设置不生效。
 >
 > debug版本应用下，此函数不生效。
 

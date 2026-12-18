@@ -5,6 +5,8 @@ description: ArkTS 运行时崩溃调试指南的中文版本。
 
 # ArkTS 崩溃调试
 
+若应用仍在运行但页面空白，先按 [非崩溃型白屏分析](../fault-log-analysis/references/white-screen/analyzer.md) 定向检查源码，无需采集崩溃日志。白屏后进程退出时，先按 [故障分诊指南](../fault-log-analysis/GUIDE.md) 确定故障类型。
+
 本技能通过 `devecocli` 完成设备发现与日志采集，通过 **skill 私有脚本**（Node）完成结构化解析和本地快照处理。不得直接调用 `hdc`、读取 `DEVECO_HOME` 或依赖 DevEco Code 专用 Tool。执行前若环境无 `node`，须停止并向用户说明。
 
 ## 症状与触发
@@ -12,7 +14,7 @@ description: ArkTS 运行时崩溃调试指南的中文版本。
 在以下情况必须加载本技能：
 
 - 日志中出现 `TypeError`、`ReferenceError`、`RangeError`、`SyntaxError`、`BusinessError` 等运行时异常
-- 应用启动闪退、白屏、点击后崩溃
+- 应用启动闪退、白屏后退出、点击后崩溃
 - 用户提供 `jscrash` 日志、堆栈、`@file` 临时日志文件
 - 构建成功但运行期立即失败
 
@@ -88,7 +90,7 @@ node "{SKILL_DIR}/scripts/parse-jscrash-log.mjs" --log-file "{hilogPathFromColle
 
 `--include-text` 会在其后追加人类可读完整报告。
 
-若 `status: no_crash_signature`，须向用户说明证据不足，请求复现或更完整日志后再读代码。
+若 `status: no_crash_signature` 且进程存活、页面空白，切换到白屏源码检查。其他崩溃场景说明证据不足，请求复现或更完整日志后再读代码。
 
 ## JSCrash 修复知识库
 

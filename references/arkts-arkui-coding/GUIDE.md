@@ -10,7 +10,7 @@ description: REQUIRED before writing the first .ets file of a session. Fatal got
 ## API 和约束查表优先
 
 1. **写任何组件前，必须同时查两类文件**：
-   - **API 签名**：在 `references/quick-apis/_index.md` 定位组件所在文件，用 Grep 取卡片（勿整读大文件）。签名必须照搬，不得凭记忆改写、增减参数或改变参数类型
+   - **API 签名**在 `references/quick-apis/_index.md` 定位组件后只读取相关卡片。按[官方文档检索指南](../official-docs/GUIDE.md)核对具体重载、起始版本和替代接口。卡片与目标 SDK 不一致时，依据目标 SDK 的实际声明编写代码，说明版本差异。
    - **约束规则**：在 `references/quick-rules/_index.md` 按任务特征查对应规则文件，提前预防错误
 2. **组件→规则文件交叉索引**（写某组件时，必查对应的规则文件）：
 

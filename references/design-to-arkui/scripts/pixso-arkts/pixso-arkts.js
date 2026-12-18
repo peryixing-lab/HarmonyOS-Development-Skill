@@ -227,10 +227,16 @@ function normalizeColorToArkUI(hex) {
 	if (/^#[0-9a-fA-F]{6}$/.test(hex)) return hex.toUpperCase();
 	return hex;
 }
+function escapeArkTsStringLiteral(value) {
+	return String(value).replace(/\\/g, "\\\\").replace(/"/g, "\\\"").replace(/\r\n/g, "\\n").replace(/[\n\r]/g, "\\n").replace(/\t/g, "\\t").replace(/\$\{/g, "\\u0024{").replace(/[\u0000-\u001f\u007f]/g, (ch) => `\\u${ch.charCodeAt(0).toString(16).padStart(4, "0")}`);
+}
+function toMediaResExpr(rawName) {
+	const name = String(rawName).replace(/[^a-zA-Z0-9_]/g, "_").replace(/^[0-9]/, "_$&");
+	return /[a-zA-Z0-9]/.test(name) ? `$r('app.media.${name}')` : "\"\"";
+}
 function urlToBackgroundRes(url) {
-	if (url.startsWith("http://") || url.startsWith("https://")) return `"${url}"`;
-	const name = url.replace(/^.*[\\/]/, "").replace(/\.[^.]+$/, "").replace(/-/g, "_");
-	return name ? `$r('app.media.${name}')` : "\"\"";
+	if (url.startsWith("http://") || url.startsWith("https://")) return `"${escapeArkTsStringLiteral(url)}"`;
+	return toMediaResExpr(url.replace(/^.*[\\/]/, "").replace(/\.[^.]+$/, "").replace(/-/g, "_"));
 }
 function isSimpleIdentifier(val) {
 	return /^[a-zA-Z_][a-zA-Z0-9_]*$/.test(val);
@@ -1532,9 +1538,8 @@ function escapeStr(s) {
 function v2ToArkUIResource(src) {
 	if (!src) return "\"\"";
 	if (/^[a-zA-Z_][a-zA-Z0-9_]*$/.test(src)) return src;
-	if (src.startsWith("http://") || src.startsWith("https://")) return `"${src}"`;
-	const name = src.replace(/^.*[\\/]/, "").replace(/\.[^.]+$/, "").replace(/-/g, "_");
-	return name ? `$r('app.media.${name}')` : "\"\"";
+	if (src.startsWith("http://") || src.startsWith("https://")) return `"${escapeArkTsStringLiteral(src)}"`;
+	return toMediaResExpr(src.replace(/^.*[\\/]/, "").replace(/\.[^.]+$/, "").replace(/-/g, "_"));
 }
 function extractTextFromChildren(node) {
 	const children = node.children ?? [];
@@ -2133,7 +2138,7 @@ function collectAllVarValues(node, prefix, childParams, paramDefs, pathToParamNa
 			childParams.push({
 				name: param.name,
 				type: param.type,
-				defaultValue: `"${cleanContent}"`,
+				defaultValue: `"${escapeArkTsStringLiteral(cleanContent)}"`,
 				usage: param.usage,
 				_isReal: true
 			});
@@ -2148,7 +2153,7 @@ function collectAllVarValues(node, prefix, childParams, paramDefs, pathToParamNa
 			childParams.push({
 				name: param.name,
 				type: param.type,
-				defaultValue: `$r('app.media.${mediaName}')`,
+				defaultValue: toMediaResExpr(mediaName),
 				usage: param.usage,
 				_isReal: true
 			});

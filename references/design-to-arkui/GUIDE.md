@@ -154,6 +154,7 @@ MasterGo Full 的确认和续跑沿用相同 Controller 语义，使用独立 `h
 
 ## 关键引用
 
+- 设计涉及沉浸光感、悬浮页签或系统栏避让时，先按 [沉浸光感与窗口沉浸指南](../immersive-light-effect-development/GUIDE.md) 确认产品包类型。元服务在决定是否使用 HDS 前核对 [元服务 API 与胶囊避让](../immersive-light-effect-development/references/atomic-service.md)。生成代码后用专题脚本复查材质适用范围、版本保护和窗口恢复，并验证滚动绑定与安全区。
 - 运行时契约：`references/runtime-contract.md`
 - design-doc.md 缺失自动恢复：`references/design-doc-auto-recovery.md`
 - Pixso Full catalog：`references/pixso/stage-catalog-full.json`

@@ -11,13 +11,13 @@
 该模块提供以下窗口相关的常用功能：
 
 - [Window](arkts-apis-window-Window.md)：当前窗口实例，窗口管理器管理的基本单元。
-- [WindowStage](arkts-apis-window-WindowStage.md)：窗口管理器。管理各个基本窗口单元。
+- [WindowStage](https://github.com/openharmony/docs/blob/b84779874332bd7c2afee0ca3875494fa4793f1f/zh-cn/application-dev/reference/apis-arkui/arkts-apis-window-WindowStage.md)：窗口管理器。管理各个基本窗口单元。
 
 > **说明：**
 >
 > - 本模块首批接口从API version 6开始支持。后续版本的新增接口，采用上角标单独标记接口的起始版本。
 >
-> - 针对系统能力SystemCapability.Window.SessionManager，请先使用[canIUse()](../common/js-apis-syscap.md#caniuse)接口判断当前设备是否支持此syscap及对应接口。
+> - 针对系统能力SystemCapability.Window.SessionManager，请先使用[canIUse()](https://github.com/openharmony/docs/blob/b84779874332bd7c2afee0ca3875494fa4793f1f/zh-cn/application-dev/reference/common/js-apis-syscap.md#caniuse)接口判断当前设备是否支持此syscap及对应接口。
 
 ## 导入模块
 

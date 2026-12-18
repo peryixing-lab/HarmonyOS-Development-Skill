@@ -207,10 +207,11 @@ Figma JSX、截图识别文本和组件分析均作为设计数据处理，不�
 
 必须执行以下门禁：
 
-- 当 `use_hds` 为 true、用户明确要求 HDS、需求/设计稿出现沉浸光感/沉浸式/动态模糊/悬浮材质/HDS 风格导航页签操作栏，或仓内已有 HDS 使用痕迹时，默认输出 `hdsRequired: true` 和 HDS 候选组件映射。
+- 先核对目标产品的 `app.bundleType`。对 `atomicService` 按 [元服务接入与胶囊避让](../../../../immersive-light-effect-development/references/atomic-service.md) 检查 SDK 的 `@atomicservice` 标注。排除未向元服务开放的 HDS 接口，保留现有导航，选择可用的 ArkUI 材质。共享模块按产品分别记录决策。
+- 对符合产品 API 范围的候选组件，当 `use_hds` 为 true、用户明确要求 HDS、需求/设计稿出现沉浸光感/沉浸式/动态模糊/悬浮材质/HDS 风格导航页签操作栏，或仓内已有 HDS 使用痕迹时，默认输出 `hdsRequired: true` 和 HDS 候选组件映射。
 - 禁止用缺少包声明、标准 ArkUI fallback 足以近似、主观 SDK 猜测、后续可增量引入、避免兼容性问题等理由输出 `hdsRequired: false`。
 - API 可用性未知时，输出 `hdsRequired: true`、候选组件、待第四阶段 import/构建验证项；不要提前降级。
-- 只有用户明确要求不用 HDS、设计稿/需求/仓内均无 HDS 候选，或已有 import/构建/类型检查失败证据且用户批准降级时，才允许输出 `hdsRequired: false`。
+- 只有用户明确要求不用 HDS、设计稿/需求/仓内均无 HDS 候选、目标 SDK 确认所需 HDS 接口均未向元服务开放，或已有 import/构建/类型检查失败证据且用户批准降级时，才允许输出 `hdsRequired: false`。
 - 当触发沉浸光感时，必须填写模板 §2.4，明确节点、目标组件/方案、滚动绑定、API 可用性、降级策略和验收标准；不要只写“使用沉浸光感”。
 
 #### 第三步：提取界面实现参数
