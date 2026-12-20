@@ -7,7 +7,7 @@
 <p align="center">
   <a href="https://github.com/peryixing-lab/HarmonyOS-Development-Skill/actions/workflows/validate.yml"><img src="https://github.com/peryixing-lab/HarmonyOS-Development-Skill/actions/workflows/validate.yml/badge.svg?branch=main" alt="Validate skill" /></a>
   <a href="SKILL.md"><img src="https://img.shields.io/badge/Agent_Skill-HarmonyOS_NEXT-6750A4" alt="HarmonyOS NEXT Agent Skill" /></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue" alt="MIT" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MITNC--1.0-blue" alt="MITNC-1.0" /></a>
 </p>
 
 <p align="center">
@@ -135,4 +135,6 @@ python3 scripts/validate.py
 
 ## 许可与致谢
 
-本仓库原创内容采用 [MIT 许可证](LICENSE)。开发手册来自 [HarmonyOS AI Skill](https://github.com/DengShiyingA/harmonyos-ai-skill)，沉浸光感专题来自 [Immersive Light Effect Development Skill](https://github.com/peryixing-lab/Immersive-Light-Effect-Development-Skill)。[OpenHarmony 文档](https://gitee.com/openharmony/docs) 归 OpenHarmony Project Contributors 所有，按 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 提供，具体版本和节选说明见[知识索引](references/openharmony-knowledge/index.json)。各专题沿用随附的许可和署名。
+本仓库原创内容采用 [MITNC-1.0](LICENSE)。开发手册来自 [HarmonyOS AI Skill](https://github.com/DengShiyingA/harmonyos-ai-skill)，沉浸光感专题来自 [Immersive Light Effect Development Skill](https://github.com/peryixing-lab/Immersive-Light-Effect-Development-Skill)。[OpenHarmony 文档](https://gitee.com/openharmony/docs) 归 OpenHarmony Project Contributors 所有，按 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 提供，具体版本和节选说明见[知识索引](references/openharmony-knowledge/index.json)。各专题沿用随附的许可和署名。
+
+该许可不向 Anthropic 及第 2 条列明的其他主体授予权利。再分发时须保留版权声明、许可声明和第 2 条。

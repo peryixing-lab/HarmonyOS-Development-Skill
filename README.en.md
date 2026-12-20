@@ -7,7 +7,7 @@
 <p align="center">
   <a href="https://github.com/peryixing-lab/HarmonyOS-Development-Skill/actions/workflows/validate.yml"><img src="https://github.com/peryixing-lab/HarmonyOS-Development-Skill/actions/workflows/validate.yml/badge.svg?branch=main" alt="Validate skill" /></a>
   <a href="SKILL.md"><img src="https://img.shields.io/badge/Agent_Skill-HarmonyOS_NEXT-6750A4" alt="HarmonyOS NEXT Agent Skill" /></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue" alt="MIT" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MITNC--1.0-blue" alt="MITNC-1.0" /></a>
 </p>
 
 <p align="center">
@@ -135,4 +135,6 @@ python3 scripts/validate.py
 
 ## License and credits
 
-Original content in this repository uses the [MIT License](LICENSE). The handbook comes from [HarmonyOS AI Skill](https://github.com/DengShiyingA/harmonyos-ai-skill). The Immersive Light guide comes from [Immersive Light Effect Development Skill](https://github.com/peryixing-lab/Immersive-Light-Effect-Development-Skill). [OpenHarmony documentation](https://gitee.com/openharmony/docs) is by the OpenHarmony Project Contributors under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See the [knowledge index](references/openharmony-knowledge/index.json) for revisions and excerpt details. Each bundled topic retains its own license and attribution.
+Original content in this repository uses [MITNC-1.0](LICENSE). The handbook comes from [HarmonyOS AI Skill](https://github.com/DengShiyingA/harmonyos-ai-skill). The Immersive Light guide comes from [Immersive Light Effect Development Skill](https://github.com/peryixing-lab/Immersive-Light-Effect-Development-Skill). [OpenHarmony documentation](https://gitee.com/openharmony/docs) is by the OpenHarmony Project Contributors under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See the [knowledge index](references/openharmony-knowledge/index.json) for revisions and excerpt details. Each bundled topic retains its own license and attribution.
+
+The license excludes Anthropic and the other parties defined in Section 2. Redistributors must retain the copyright and permission notices and Section 2.

@@ -1,7 +1,7 @@
 ---
 name: immersive-light-effect-development
 description: Implement, review, debug, or migrate HarmonyOS Immersive Light (沉浸光感、液态玻璃), spatial UI and immersive windows in ArkTS/ArkUI apps and atomic services (元服务). Use for uiMaterial and systemMaterial on API 26.0.0/26.0.1, ImmersiveMaterial, ohos.arkui.UIMaterial.state, colorInvert, materialColor, lightEffect, HDS hdsMaterial / systemMaterialEffect, HdsNavigation, HdsNavDestination, HdsTabs, dynamicHideTitleBar, floating Tabs, MiniBar, adaptToHandedness (智感握姿), AtomicServiceBar (元服务胶囊避让), safe areas (安全区), ignoreLayoutSafeArea, expandSafeArea, getWindowAvoidArea, setWindowLayoutFullScreen, foldables and freeform window controls.
-license: MIT
+license: LicenseRef-MITNC-1.0
 ---
 
 # 沉浸光感与窗口沉浸

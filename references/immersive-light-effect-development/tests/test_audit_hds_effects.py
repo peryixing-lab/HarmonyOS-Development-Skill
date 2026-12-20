@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: LicenseRef-MITNC-1.0
 """Exercise the public audit report using temporary HarmonyOS project layouts."""
 
 import json

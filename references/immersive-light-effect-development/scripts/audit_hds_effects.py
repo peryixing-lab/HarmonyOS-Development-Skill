@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: LicenseRef-MITNC-1.0
 # Copyright (c) 2026 peryixing-lab
 """Read-only audit for HarmonyOS HDS and immersive-window implementation."""
 
